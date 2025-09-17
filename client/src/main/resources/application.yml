@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: myapp
+  profiles:
+    active: prod
+
+
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+    import: "configserver:http://localhost:8888"
+
+  cloud:
+    config:
+      uri: http://localhost:8888
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+    import: "configserver:http://localhost:8888"
+
+  cloud:
+    config:
+      uri: http://localhost:8888
